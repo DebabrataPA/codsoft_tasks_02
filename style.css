@@ -1,0 +1,2184 @@
+/*========================================================
+    SCIENTIFIC CALCULATOR
+    PROFESSIONAL UI
+========================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/*=============================
+RESET
+=============================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    min-height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:20px;
+
+
+    background:
+    linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #111827,
+    #1e293b,
+    #0f172a
+    );
+
+    background-size:400% 400%;
+
+    animation:gradient 18s ease infinite;
+
+}
+
+/*=============================
+Animated Background
+=============================*/
+
+@keyframes gradient{
+
+    0%{
+
+        background-position:0% 50%;
+
+    }
+
+    50%{
+
+        background-position:100% 50%;
+
+    }
+
+    100%{
+
+        background-position:0% 50%;
+
+    }
+
+}
+
+/*=============================
+Variables
+=============================*/
+
+:root{
+
+    --glass:
+
+    rgba(255,255,255,.08);
+
+    --border:
+
+    rgba(255,255,255,.12);
+
+    --display:
+
+    rgba(255,255,255,.06);
+
+    --number:
+
+    #334155;
+
+    --number-hover:
+
+    #475569;
+
+    --function:
+
+    #7C3AED;
+
+    --function-hover:
+
+    #8B5CF6;
+
+    --operator:
+
+    #2563EB;
+
+    --operator-hover:
+
+    #3B82F6;
+
+    --equal:
+
+    #10B981;
+
+    --equal-hover:
+
+    #22C55E;
+
+    --clear:
+
+    #EF4444;
+
+    --delete:
+
+    #F97316;
+
+    --text:
+
+    #ffffff;
+
+    --shadow:
+
+    0 25px 60px rgba(0,0,0,.45);
+
+}
+
+/*=============================
+Container
+=============================*/
+
+.container{
+
+    display:flex;
+
+    gap:35px;
+
+    align-items:flex-start;
+
+}
+
+/*=============================
+Calculator Card
+=============================*/
+
+.calculator{
+
+    width:100%;
+    height:auto;
+    max-width:650px;
+
+    border-radius:30px;
+
+    padding:28px;
+
+    background:var(--glass);
+
+    backdrop-filter:blur(30px);
+
+    -webkit-backdrop-filter:blur(30px);
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
+    transition:.4s;
+
+}
+
+.calculator:hover{
+
+    transform:translateY(-8px);
+
+}
+
+/*=============================
+Header
+=============================*/
+
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:22px;
+
+}
+
+.header h2{
+
+    color:white;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+}
+
+.header-buttons{
+
+    display:flex;
+
+    gap:12px;
+
+}
+
+.header-buttons button{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:50%;
+
+    border:none;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    font-size:18px;
+
+}
+
+.header-buttons button:hover{
+
+    background:rgba(255,255,255,.2);
+
+    transform:rotate(15deg) scale(1.1);
+
+}
+
+/*=============================
+Display
+=============================*/
+
+.display-box{
+
+    background:var(--display);
+
+    border-radius:22px;
+
+    padding:22px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    margin-bottom:25px;
+
+}
+
+#expression{
+
+    min-height:25px;
+
+    text-align:right;
+
+    color:#cbd5e1;
+
+    font-size:18px;
+
+}
+
+#display{
+
+    width:100%;
+
+    background:none;
+
+    border:none;
+
+    outline:none;
+
+    color:white;
+
+    text-align:right;
+
+    margin-top:10px;
+
+    font-size:52px;
+
+    font-weight:700;
+
+}
+
+/*=============================
+Mode Buttons
+=============================*/
+
+.mode{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:12px;
+
+    margin-bottom:18px;
+
+}
+
+.mode button{
+
+    height:52px;
+
+    border:none;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+    color:white;
+
+    background:#334155;
+
+}
+
+.mode button.active{
+
+    background:#2563EB;
+
+}
+
+.mode button:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/*=============================
+Memory Buttons
+=============================*/
+
+.memory{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:10px;
+
+    margin-bottom:22px;
+
+}
+
+.memory button{
+
+    height:44px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    background:#1E293B;
+
+    color:white;
+
+    font-weight:500;
+
+    transition:.3s;
+
+}
+
+.memory button:hover{
+
+    background:#334155;
+
+}
+/*==================================
+BUTTON GRID
+==================================*/
+
+.buttons{
+
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:12px;
+
+    width:100%;
+
+}
+
+
+/*==================================
+ALL BUTTONS
+==================================*/
+
+.buttons button{
+
+    height:65px;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    border-radius:18px;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    color:white;
+
+    transition:all .25s ease;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:
+
+        0 10px 20px rgba(0,0,0,.25);
+
+}
+
+/*==================================
+Ripple Effect
+==================================*/
+
+.buttons button::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+
+    height:0;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.25);
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    transition:.45s;
+
+}
+
+.buttons button:hover::before{
+
+    width:220px;
+
+    height:220px;
+
+}
+
+/*==================================
+Hover Animation
+==================================*/
+
+.buttons button:hover{
+
+    transform:
+
+        translateY(-5px);
+
+    box-shadow:
+
+        0 18px 35px rgba(0,0,0,.35);
+
+}
+
+/*==================================
+Click Animation
+==================================*/
+
+.buttons button:active{
+
+    transform:
+
+        scale(.94);
+
+}
+
+/*==================================
+Number Buttons
+==================================*/
+
+.number{
+
+    background:var(--number);
+
+}
+
+.number:hover{
+
+    background:var(--number-hover);
+
+}
+
+/*==================================
+Scientific Buttons
+==================================*/
+
+.function{
+
+    background:var(--function);
+
+}
+
+.function:hover{
+
+    background:var(--function-hover);
+
+}
+
+/*==================================
+Operator Buttons
+==================================*/
+
+.operator{
+
+    background:var(--operator);
+
+}
+
+.operator:hover{
+
+    background:var(--operator-hover);
+
+}
+
+/*==================================
+Equal Button
+==================================*/
+
+.equal{
+
+    background:var(--equal);
+
+    color:white;
+
+    font-size:24px;
+
+    font-weight:700;
+
+}
+
+.equal:hover{
+
+    background:var(--equal-hover);
+
+}
+
+/*==================================
+Clear Button
+==================================*/
+
+.clear{
+
+    background:var(--clear);
+
+}
+
+.clear:hover{
+
+    background:#F87171;
+
+}
+
+/*==================================
+Delete Button
+==================================*/
+
+.delete{
+
+    background:var(--delete);
+
+}
+
+.delete:hover{
+
+    background:#FB923C;
+
+}
+
+/*==================================
+Conversion Buttons
+==================================*/
+
+.convert{
+
+    background:#0F766E;
+
+}
+
+.convert:hover{
+
+    background:#14B8A6;
+
+}
+
+/*==================================
+History Panel
+==================================*/
+
+.history-panel{
+
+    width:320px;
+
+    height:860px;
+
+    border-radius:28px;
+
+    padding:20px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    box-shadow:
+
+        0 20px 50px rgba(0,0,0,.35);
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.history-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.history-header h3{
+
+    color:white;
+
+    font-size:24px;
+
+}
+
+#clearHistory{
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:10px;
+
+    background:#EF4444;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+#clearHistory:hover{
+
+    background:#F87171;
+
+}
+
+#historyList{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+/*==================================
+History Item
+==================================*/
+
+.history-item{
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:14px;
+
+    padding:14px;
+
+    color:white;
+
+    transition:.3s;
+
+    cursor:pointer;
+
+}
+
+.history-item:hover{
+
+    background:rgba(255,255,255,.15);
+
+    transform:translateX(6px);
+
+}
+
+/*==================================
+Scrollbar
+==================================*/
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#64748B;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#94A3B8;
+
+}
+
+/*==================================
+RESPONSIVE DESIGN
+==================================*/
+
+@media screen and (max-width:1200px){
+
+    .container{
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+    .history-panel{
+
+        width:560px;
+
+        height:300px;
+
+    }
+
+}
+
+@media screen and (max-width:768px){
+
+    body{
+
+        padding:15px;
+
+        overflow:auto;
+
+    }
+
+    .calculator{
+
+        width:100%;
+
+        padding:20px;
+
+    }
+
+    .history-panel{
+
+        width:100%;
+
+    }
+
+    .buttons{
+
+        gap:10px;
+
+    }
+
+    .buttons button{
+
+        height:58px;
+
+        font-size:18px;
+
+    }
+
+    #display{
+
+        font-size:42px;
+
+    }
+
+}
+
+@media screen and (max-width:480px){
+
+    .calculator{
+
+        padding:15px;
+
+        border-radius:20px;
+
+    }
+
+    .buttons{
+
+        grid-template-columns:repeat(5,1fr);
+
+        gap:8px;
+
+    }
+
+    .buttons button{
+
+        height:50px;
+
+        font-size:16px;
+
+        border-radius:12px;
+
+    }
+
+    .memory button{
+
+        height:38px;
+
+        font-size:13px;
+
+    }
+
+    .mode button{
+
+        height:42px;
+
+        font-size:15px;
+
+    }
+
+    #display{
+
+        font-size:34px;
+
+    }
+
+}
+
+/*==================================
+NEON GLOW EFFECT
+==================================*/
+
+.equal{
+
+    box-shadow:
+
+        0 0 15px rgba(16,185,129,.4),
+
+        0 0 35px rgba(16,185,129,.25);
+
+}
+
+.operator{
+
+    box-shadow:
+
+        0 0 12px rgba(37,99,235,.35);
+
+}
+
+.function{
+
+    box-shadow:
+
+        0 0 10px rgba(124,58,237,.35);
+
+}
+
+.clear{
+
+    box-shadow:
+
+        0 0 10px rgba(239,68,68,.35);
+
+}
+
+/*==================================
+DISPLAY GLOW
+==================================*/
+
+.display-box{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.display-box::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-150%;
+
+    width:120%;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.12),
+
+        transparent
+
+        );
+
+    animation:shine 5s linear infinite;
+
+}
+
+@keyframes shine{
+
+    from{
+
+        left:-150%;
+
+    }
+
+    to{
+
+        left:150%;
+
+    }
+
+}
+
+/*==================================
+GLASS REFLECTION
+==================================*/
+
+.calculator::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:30px;
+
+    pointer-events:none;
+
+    background:
+
+        linear-gradient(
+
+        135deg,
+
+        rgba(255,255,255,.12),
+
+        transparent 45%
+
+        );
+
+}
+
+/*==================================
+FLOATING ANIMATION
+==================================*/
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-6px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.calculator{
+
+    animation:floating 5s ease-in-out infinite;
+
+}
+
+/*==================================
+SOFT SHADOWS
+==================================*/
+
+.display-box{
+
+    box-shadow:
+
+        inset 0 2px 8px rgba(255,255,255,.05),
+
+        inset 0 -2px 8px rgba(0,0,0,.3);
+
+}
+
+.history-item{
+
+    box-shadow:
+
+        0 6px 15px rgba(0,0,0,.2);
+
+}
+
+/*==================================
+SMOOTH TRANSITIONS
+==================================*/
+
+*{
+
+    transition:
+
+        background .3s,
+
+        color .3s,
+
+        transform .25s,
+
+        box-shadow .3s;
+
+}
+
+/*==================================
+BUTTON ICON SPACING
+==================================*/
+
+button i{
+
+    pointer-events:none;
+
+}
+
+/*==================================
+FOCUS EFFECT
+==================================*/
+
+button:focus{
+
+    outline:none;
+
+    box-shadow:
+
+        0 0 0 3px rgba(59,130,246,.45);
+
+}
+
+/*==================================
+LIGHT THEME
+==================================*/
+
+body.light{
+
+    background:#e2e8f0;
+
+}
+
+body.light .calculator{
+
+    background:#ffffff;
+
+    border:1px solid #d1d5db;
+
+}
+
+body.light .history-panel{
+
+    background:#ffffff;
+
+    border:1px solid #d1d5db;
+
+}
+
+body.light h2,
+body.light h3{
+
+    color:#111827;
+
+}
+
+body.light #display{
+
+    color:#111827;
+
+}
+
+body.light #expression{
+
+    color:#64748b;
+
+}
+
+body.light .display-box{
+
+    background:#f8fafc;
+
+}
+
+body.light .number{
+
+    background:#e2e8f0;
+
+    color:#111827;
+
+}
+
+body.light .number:hover{
+
+    background:#cbd5e1;
+
+}
+
+body.light .memory button{
+
+    background:#f1f5f9;
+
+    color:#111827;
+
+}
+
+body.light .mode button{
+
+    background:#e5e7eb;
+
+    color:#111827;
+
+}
+
+body.light .history-item{
+
+    background:#f8fafc;
+
+    color:#111827;
+
+}
+
+/*==================================
+BUTTON ACTIVE EFFECT
+==================================*/
+
+.buttons button:active{
+
+    transform:
+
+        scale(.92);
+
+    box-shadow:
+
+        inset 0 4px 12px rgba(0,0,0,.3);
+
+}
+
+/*==================================
+BUTTON BORDER
+==================================*/
+
+.buttons button{
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+body.light .buttons button{
+
+    border:1px solid rgba(0,0,0,.08);
+
+}
+
+/*==================================
+DISPLAY CURSOR EFFECT
+==================================*/
+
+#display{
+
+    caret-color:#3b82f6;
+
+}
+
+/*==================================
+HISTORY HOVER
+==================================*/
+
+.history-item:hover{
+
+    box-shadow:
+
+        0 12px 30px rgba(0,0,0,.25);
+
+}
+
+/*==================================
+CALCULATOR GLOW
+==================================*/
+
+.calculator{
+
+    position:relative;
+
+}
+
+.calculator::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-2px;
+
+    border-radius:30px;
+
+    background:
+
+        linear-gradient(
+
+        135deg,
+
+        rgba(59,130,246,.25),
+
+        transparent,
+
+        rgba(16,185,129,.25)
+
+        );
+
+    z-index:-1;
+
+    filter:blur(25px);
+
+}
+
+/*==================================
+HEADER ICONS
+==================================*/
+
+.header-buttons button{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/*==================================
+BUTTON TEXT
+==================================*/
+
+.buttons button{
+
+    letter-spacing:.4px;
+
+}
+
+/*==================================
+HISTORY TITLE
+==================================*/
+
+.history-header{
+
+    padding-bottom:12px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+body.light .history-header{
+
+    border-color:#d1d5db;
+
+}
+
+/*==================================
+SCROLLBAR
+==================================*/
+
+.history-panel::-webkit-scrollbar{
+
+    width:7px;
+
+}
+
+.history-panel::-webkit-scrollbar-thumb{
+
+    background:#64748b;
+
+    border-radius:20px;
+
+}
+
+.history-panel::-webkit-scrollbar-thumb:hover{
+
+    background:#94a3b8;
+
+}
+
+/*==================================
+UTILITY CLASSES
+==================================*/
+
+.hidden{
+
+    display:none;
+
+}
+
+.center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.flex{
+
+    display:flex;
+
+}
+
+.grid{
+
+    display:grid;
+
+}
+
+/*==================================
+FADE ANIMATION
+==================================*/
+
+.fade{
+
+    animation:fade .4s ease;
+
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==================================
+ZOOM ANIMATION
+==================================*/
+
+.zoom{
+
+    animation:zoom .3s ease;
+
+}
+
+@keyframes zoom{
+
+    from{
+
+        transform:scale(.8);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+/*==================================
+SHAKE ANIMATION
+==================================*/
+
+.error{
+
+    animation:shake .4s ease;
+
+}
+
+@keyframes shake{
+
+    0%{
+
+        transform:translateX(0);
+
+    }
+
+    25%{
+
+        transform:translateX(-6px);
+
+    }
+
+    50%{
+
+        transform:translateX(6px);
+
+    }
+
+    75%{
+
+        transform:translateX(-6px);
+
+    }
+
+    100%{
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/*==================================
+BUTTON GLOW ON HOVER
+==================================*/
+
+.operator:hover{
+
+    box-shadow:
+
+        0 0 20px rgba(37,99,235,.5);
+
+}
+
+.function:hover{
+
+    box-shadow:
+
+        0 0 20px rgba(124,58,237,.45);
+
+}
+
+.equal:hover{
+
+    box-shadow:
+
+        0 0 25px rgba(16,185,129,.6);
+
+}
+
+.clear:hover{
+
+    box-shadow:
+
+        0 0 18px rgba(239,68,68,.5);
+
+}
+
+/*==================================
+FOOTER (OPTIONAL)
+==================================*/
+
+.footer{
+
+    text-align:center;
+
+    margin-top:20px;
+
+    color:#cbd5e1;
+
+    font-size:14px;
+
+}
+
+body.light .footer{
+
+    color:#64748b;
+
+}
+
+/*==================================
+END OF FILE
+==================================*/
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+/* Large Laptops (1200px and below) */
+@media (max-width:1200px){
+
+    body{
+        padding:20px;
+        overflow-y:auto;
+    }
+
+    .container{
+        flex-direction:column;
+        align-items:center;
+        gap:20px;
+    }
+
+    .calculator{
+        width:100%;
+        max-width:700px;
+    }
+
+    .history-panel{
+        width:100%;
+        max-width:700px;
+        height:250px;
+    }
+
+}
+
+/* Tablets (992px and below) */
+@media (max-width:992px){
+
+    .calculator{
+        padding:22px;
+    }
+
+    .buttons{
+        grid-template-columns:repeat(5,1fr);
+        gap:12px;
+    }
+
+    .buttons button{
+        height:60px;
+        font-size:18px;
+    }
+
+    #display{
+        font-size:42px;
+    }
+
+    .header h2{
+        font-size:24px;
+    }
+
+}
+
+/* Large Phones (768px and below) */
+@media (max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .calculator{
+        width:100%;
+        padding:18px;
+        border-radius:22px;
+    }
+
+    .display-box{
+        padding:18px;
+    }
+
+    #display{
+        font-size:36px;
+    }
+
+    #expression{
+        font-size:15px;
+    }
+
+    .buttons{
+        gap:10px;
+    }
+
+    .buttons button{
+        height:55px;
+        font-size:17px;
+        border-radius:14px;
+    }
+
+    .memory button{
+        height:40px;
+        font-size:13px;
+    }
+
+    .mode button{
+        height:42px;
+        font-size:14px;
+    }
+
+    .header-buttons button{
+        width:40px;
+        height:40px;
+    }
+
+}
+
+/* Mobile Devices (576px and below) */
+@media (max-width:576px){
+
+    body{
+        padding:10px;
+    }
+
+    .calculator{
+
+        width:100%;
+
+        padding:15px;
+
+        border-radius:18px;
+
+    }
+
+    .header{
+
+        flex-direction:column;
+
+        gap:15px;
+
+        text-align:center;
+
+    }
+
+    .header-buttons{
+
+        justify-content:center;
+
+    }
+
+    .display-box{
+
+        padding:15px;
+
+    }
+
+    #display{
+
+        font-size:30px;
+
+    }
+
+    #expression{
+
+        font-size:14px;
+
+    }
+
+    .buttons{
+
+        grid-template-columns:repeat(5,1fr);
+
+        gap:8px;
+
+    }
+
+    .buttons button{
+
+        height:50px;
+
+        font-size:15px;
+
+        border-radius:12px;
+
+    }
+
+    .memory{
+
+        gap:6px;
+
+    }
+
+    .memory button{
+
+        height:35px;
+
+        font-size:12px;
+
+    }
+
+    .mode{
+
+        gap:8px;
+
+    }
+
+    .mode button{
+
+        height:38px;
+
+        font-size:13px;
+
+    }
+
+    .history-panel{
+
+        height:220px;
+
+        padding:15px;
+
+    }
+
+    .history-header h3{
+
+        font-size:18px;
+
+    }
+
+}
+
+/* Small Phones (400px and below) */
+@media (max-width:400px){
+
+    .calculator{
+
+        padding:10px;
+
+    }
+
+    .buttons{
+
+        gap:6px;
+
+    }
+
+    .buttons button{
+
+        height:45px;
+
+        font-size:13px;
+
+        border-radius:10px;
+
+    }
+
+    .memory button{
+
+        height:32px;
+
+        font-size:11px;
+
+    }
+
+    #display{
+
+        font-size:26px;
+
+    }
+
+    .header h2{
+
+        font-size:20px;
+
+    }
+
+    .header-buttons button{
+
+        width:35px;
+
+        height:35px;
+
+        font-size:14px;
+
+    }
+
+}
+
+/* Landscape Phones */
+@media (max-height:600px) and (orientation:landscape){
+
+    body{
+
+        padding:10px;
+
+        align-items:flex-start;
+
+    }
+
+    .container{
+
+        flex-direction:row;
+
+        align-items:flex-start;
+
+    }
+
+    .calculator{
+
+        max-width:600px;
+
+    }
+
+    .history-panel{
+
+        width:250px;
+
+        height:450px;
+
+    }
+
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+/* Large Screens */
+@media (max-width:1200px){
+
+    body{
+        padding:20px;
+        overflow-y:auto;
+    }
+
+    .container{
+        flex-direction:column;
+        align-items:center;
+        gap:20px;
+        width:100%;
+    }
+
+    .calculator{
+        width:100%;
+        max-width:700px;
+    }
+
+    .history-panel{
+        width:100%;
+        max-width:700px;
+        height:250px;
+    }
+
+}
+
+/* Tablets */
+@media (max-width:992px){
+
+    .calculator{
+        max-width:650px;
+        padding:20px;
+    }
+
+    .buttons{
+        grid-template-columns:repeat(5,1fr);
+        gap:10px;
+    }
+
+    .buttons button{
+        height:58px;
+        font-size:18px;
+    }
+
+    #display{
+        font-size:42px;
+    }
+
+}
+
+/* Phones */
+@media (max-width:768px){
+
+    body{
+
+        padding:12px;
+
+        align-items:flex-start;
+
+        overflow-y:auto;
+
+    }
+
+    .container{
+
+        width:100%;
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+    .calculator{
+
+        width:100%;
+
+        max-width:100%;
+
+        padding:16px;
+
+        border-radius:20px;
+
+    }
+
+    .header{
+
+        flex-direction:column;
+
+        gap:15px;
+
+        text-align:center;
+
+    }
+
+    .header h2{
+
+        font-size:22px;
+
+    }
+
+    .header-buttons{
+
+        justify-content:center;
+
+    }
+
+    .header-buttons button{
+
+        width:42px;
+
+        height:42px;
+
+    }
+
+    .display-box{
+
+        padding:15px;
+
+    }
+
+    #expression{
+
+        font-size:14px;
+
+    }
+
+    #display{
+
+        font-size:34px;
+
+    }
+
+    .mode{
+
+        grid-template-columns:1fr 1fr;
+
+        gap:8px;
+
+    }
+
+    .mode button{
+
+        height:42px;
+
+        font-size:14px;
+
+    }
+
+    .memory{
+
+        grid-template-columns:repeat(5,1fr);
+
+        gap:6px;
+
+    }
+
+    .memory button{
+
+        height:36px;
+
+        font-size:12px;
+
+    }
+
+    .buttons{
+
+        grid-template-columns:repeat(5,1fr);
+
+        gap:8px;
+
+    }
+
+    .buttons button{
+
+        height:50px;
+
+        font-size:15px;
+
+        border-radius:12px;
+
+    }
+
+    .history-panel{
+
+        width:100%;
+
+        max-height:220px;
+
+        overflow-y:auto;
+
+    }
+
+}
+
+/* Small Phones */
+
+@media (max-width:480px){
+
+    body{
+
+        padding:8px;
+
+    }
+
+    .calculator{
+
+        padding:12px;
+
+    }
+
+    .buttons{
+
+        gap:6px;
+
+    }
+
+    .buttons button{
+
+        height:42px;
+
+        font-size:13px;
+
+        border-radius:10px;
+
+    }
+
+    .memory button{
+
+        height:30px;
+
+        font-size:10px;
+
+    }
+
+    .mode button{
+
+        height:36px;
+
+        font-size:12px;
+
+    }
+
+    #display{
+
+        font-size:26px;
+
+    }
+
+    #expression{
+
+        font-size:12px;
+
+    }
+
+    .header h2{
+
+        font-size:18px;
+
+    }
+
+    .header-buttons button{
+
+        width:35px;
+
+        height:35px;
+
+    }
+
+}
+
+/* Very Small Devices */
+
+@media (max-width:360px){
+
+    .buttons{
+
+        grid-template-columns:repeat(4,1fr);
+
+    }
+
+    .buttons button{
+
+        height:40px;
+
+        font-size:12px;
+
+    }
+
+}

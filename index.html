@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!--================ MAIN CONTAINER =================-->
+
+    <div class="container">
+
+        <!--================ CALCULATOR =================-->
+
+        <div class="calculator">
+
+            <!--================ HEADER =================-->
+
+            <div class="header">
+
+                <h2>Scientific Calculator</h2>
+
+                <div class="header-buttons">
+
+                    <button id="themeBtn">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <button id="copyBtn">
+                        <i class="fa-solid fa-copy"></i>
+                    </button>
+
+                    <button id="historyBtn">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!--================ DISPLAY =================-->
+
+            <div class="display-box">
+
+                <div id="expression"></div>
+
+                <input
+                    type="text"
+                    id="display"
+                    readonly
+                    value="0">
+
+            </div>
+
+            <!--================ MODE =================-->
+
+            <div class="mode">
+
+                <button id="degBtn" class="active">
+                    DEG
+                </button>
+
+                <button id="radBtn">
+                    RAD
+                </button>
+
+            </div>
+
+            <!--================ MEMORY =================-->
+
+            <div class="memory">
+
+                <div class="memory">
+
+   <div class="memory">
+
+    <button id="mc">MC</button>
+    <button id="mr">MR</button>
+    <button id="mplus">M+</button>
+    <button id="mminus">M-</button>
+    <button id="ms">MS</button>
+
+</div>
+
+</div>
+
+            </div>
+
+            <!--================ BUTTONS =================-->
+
+            <div class="buttons">
+
+                <!-- Row 1 -->
+
+                <button class="function">%</button>
+                <button class="function">(</button>
+                <button class="function">)</button>
+                <button class="clear">AC</button>
+                <button class="delete">⌫</button>
+
+                <!-- Row 2 -->
+
+                <button class="function">sin</button>
+                <button class="function">cos</button>
+                <button class="function">tan</button>
+                <button class="function">π</button>
+                <button class="function">e</button>
+
+                <!-- Row 3 -->
+
+                <button class="function">asin</button>
+                <button class="function">acos</button>
+                <button class="function">atan</button>
+                <button class="function">log</button>
+                <button class="function">ln</button>
+
+                <!-- Row 4 -->
+
+                <button class="function">√</button>
+                <button class="function">∛</button>
+                <button class="function">x²</button>
+                <button class="function">x³</button>
+                <button class="function">xʸ</button>
+
+                <!-- Row 5 -->
+
+                <button class="function">10ˣ</button>
+                <button class="function">eˣ</button>
+                <button class="function">|x|</button>
+                <button class="function">1/x</button>
+                <button class="function">n!</button>
+
+                <!-- Row 6 -->
+
+                <button class="number">7</button>
+                <button class="number">8</button>
+                <button class="number">9</button>
+                <button class="operator">÷</button>
+                <button class="operator">mod</button>
+
+                <!-- Row 7 -->
+
+                <button class="number">4</button>
+                <button class="number">5</button>
+                <button class="number">6</button>
+                <button class="operator">×</button>
+                <button class="operator">^</button>
+
+                <!-- Row 8 -->
+
+                <button class="number">1</button>
+                <button class="number">2</button>
+                <button class="number">3</button>
+                <button class="operator">-</button>
+                <button class="equal">=</button>
+
+                <!-- Row 9 -->
+
+                <button class="number">0</button>
+                <button class="number">.</button>
+                <button class="function">±</button>
+                <button class="operator">+</button>
+                <button class="function">Rand</button>
+
+                <!-- Row 10 -->
+
+                <button class="convert">BIN</button>
+                <button class="convert">OCT</button>
+                <button class="convert">DEC</button>
+                <button class="convert">HEX</button>
+                <button class="convert">ANS</button>
+
+            </div>
+
+        </div>
+
+        <!--================ HISTORY =================-->
+
+        <div class="history-panel">
+
+            <div class="history-header">
+
+                <h3>History</h3>
+
+                <button id="clearHistory">
+                    Clear
+                </button>
+
+            </div>
+
+            <div id="historyList">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
